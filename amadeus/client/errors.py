@@ -72,12 +72,14 @@ class ResponseError(RuntimeError):
 
     # Returns the description of a single error in a multi error response
     @staticmethod
+    @staticmethod
     def errors_description(error):
-        message = '\n'
-        if ('source' in error) and ('parameter' in error['source']):
-            message += '[{0}] '.format(error['source']['parameter'])
-            if 'detail' in error:
-                message += error['detail']
+        """TODO: Implement this function"""
+        message = ''
+        if 'title' in error:
+            message += '\n{0}'.format(error['title'])
+        if 'detail' in error:
+            message += '\n{0}'.format(error['detail'])
         return message
 
     # sets the error code to the name of this class
