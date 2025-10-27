@@ -1,9 +1,13 @@
 from amadeus.client.decorator import Decorator
 
 
+from amadeus.client.decorator import Decorator
+
+
 class ByGeocode(Decorator, object):
+
     def get(self, **params):
-        '''
+        """
         Searches for hotel using a geocode.
 
         .. code-block:: python
@@ -21,6 +25,5 @@ class ByGeocode(Decorator, object):
 
         :rtype: amadeus.Response
         :raises amadeus.ResponseError: if the request could not be completed
-        '''
-        return self.client.get(
-            '/v1/reference-data/locations/hotels/by-geocode', **params)
+        """
+        return self._request('GET', '/v1/reference-data/locations/hotels/by-geocode', params)
